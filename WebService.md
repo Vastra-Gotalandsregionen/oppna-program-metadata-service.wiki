@@ -1,83 +1,85 @@
-# Web Service Nyckelordtjänst 
+
+
+# Web Service Nyckelordtj?nst 
 WSDL-url: http://metadataservice.vgregion.se/keywordservice/KeywordService?wsdl
 <hr>
 ## getKeywords 
 
-getKeywords är huvudoperationen, där man skickar in en artikel och får tillbaka en lista av nyckelord som passar in på artikeln. 
+getKeywords ?r huvudoperationen, d?r man skickar in en artikel och f?r tillbaka en lista av nyckelord som passar in p? artikeln. 
 
 *Inparametrar*
 
-|| *Namn*     || *Typ*          || *Förklaring* ||
-|| id         || Identification || Användaridentifikation ||
+|| *Namn*     || *Typ*          || *F?rklaring* ||
+|| id         || Identification || Anv?ndaridentifikation ||
 || requestId  || String	        || Unik anropsidentifierare (loggsyfte) ||
 || document   || Document       || Text- eller fildokument (TextDocument eller FileDocument) ||
 || options    || Options        || Valfria extra-parametrar ||
 
 
-*Förväntade options-värden*
- * inputWords - Max antal ord ur texten som skall användas för att generera nyckelord
+*F?rv?ntade options-v?rden*
+ * inputWords - Max antal ord ur texten som skall anv?ndas f?r att generera nyckelord
  * wordsToReturn - Max antal ord som skall returneras
- * includeSourceId - De källor som ska användas  
+ * includeSourceId - De k?llor som ska anv?ndas  
 
 
-*Returvärde*
+*Returv?rde*
 _NodeListResponseObject med requestId, statuskod, felmeddelande och en lista av Node objekt_
 
 <br><br>
 ## getNodeByInternalId 
 
-getNodeByInternalId används för att returnera en nod via dess interna id nummer.
+getNodeByInternalId anv?nds f?r att returnera en nod via dess interna id nummer.
 
 *Inparametrar*
 
-|| *Namn*	|| *Typ*	|| *Förklaring* ||
-|| id           || Identification || Användaridentifikation ||
+|| *Namn*	|| *Typ*	|| *F?rklaring* ||
+|| id           || Identification || Anv?ndaridentifikation ||
 || requestId    || String	        || Unik anropsidentifierare (loggsyfte) ||
-|| internalId	|| String	|| Det interna id numret på en nod|| 
+|| internalId	|| String	|| Det interna id numret p? en nod|| 
 
 
-*Returvärde*
+*Returv?rde*
 _NodeListResponseObject med statuskod, felmeddelande och en lista av Node objekt_
 
 
 <br><br>
 ## bookmarkKeywords 
 
-bookmarkKeywords används för att bokmärka nyckelord för en användare.
+bookmarkKeywords anv?nds f?r att bokm?rka nyckelord f?r en anv?ndare.
 
 *Inparametrar*
 
-|| *Namn*	|| *Typ*	|| *Förklaring* ||
-|| id           || Identification || Användaridentifikation ||
+|| *Namn*	|| *Typ*	|| *F?rklaring* ||
+|| id           || Identification || Anv?ndaridentifikation ||
 || requestId  || String	        || Unik anropsidentifierare (loggsyfte) ||
-||keywordIds	||List<String>	||En lista av ids för varje nyckelord som ska läggas till som bokmärke.||
+||keywordIds	||List<String>	||En lista av ids f?r varje nyckelord som ska l?ggas till som bokm?rke.||
 
-*Returvärde*
+*Returv?rde*
 _ResponseObject med statuskod och ev. felmeddelande_
 
 
 <br><br>
 ## tagKeywords 
 
-tagKeywords används för att markera ett nyckelord som taggat. Det innebär att nyckelordet har används för att beskriva ett dokument. Bör kallas automatiskt av klienten när användaren valt nyckelord för en artikel.
+tagKeywords anv?nds f?r att markera ett nyckelord som taggat. Det inneb?r att nyckelordet har anv?nds f?r att beskriva ett dokument. B?r kallas automatiskt av klienten n?r anv?ndaren valt nyckelord f?r en artikel.
 
 *Inparametrar*
 
-|| *Namn* || *Typ*	|| *Förklaring* ||
-|| id           || Identification || Användaridentifikation ||
+|| *Namn* || *Typ*	|| *F?rklaring* ||
+|| id           || Identification || Anv?ndaridentifikation ||
 || requestId  || String	        || Unik anropsidentifierare (loggsyfte) ||
-|| keywordIds	|| List<String>	|| En lista av ids för varje nyckelord som ska markeras som taggat.||
+|| keywordIds	|| List<String>	|| En lista av ids f?r varje nyckelord som ska markeras som taggat.||
 
-*Returvärde*
+*Returv?rde*
 _ResponseObject med statuskod och ev. felmeddelande_
 
 
 <br><br>
 
-# Web Service Vokabulärtjänst 
+# Web Service Vokabul?rtj?nst 
 WSDL-url: http://metadataservice.vgregion.se/vocabularyservice/VocabularyService?wsdl
 <hr>
-Vokabulärtjänsten exponeras i dagsläget som en Web Service. Nedan beskrivs den operation som är exponerad. De egenutvecklade typerna som används är definierade i avsnittet Typer.
+Vokabul?rtj?nsten exponeras i dagsl?get som en Web Service. Nedan beskrivs den operation som ?r exponerad. De egenutvecklade typerna som anv?nds ?r definierade i avsnittet Typer.
 
 
 <br>
@@ -87,36 +89,36 @@ getVocabulary returnerar alla direkt underliggande noder till en nod.
 
 *Inparametrar*
 
-|| *Namn* || *Typ* || *Förklaring* ||
+|| *Namn* || *Typ* || *F?rklaring* ||
 || requestId || String || Unik anrops-identifierare ||
-|| path	|| String || Sökvägen till noden ||
+|| path	|| String || S?kv?gen till noden ||
 || options || Options || Alternativa parametrar att skicka med requesten. 
 
-*Förväntade options-värden*
+*F?rv?ntade options-v?rden*
  * filterByProperties - Endast returnera noder som har de properties som specificeras. 
 
-*Returvärde*
+*Returv?rde*
 _NodeListResponseObject med statuskod, felmeddelande och en lista av Node objekt_
 
 
 <br><br>
 ## lookupWord 
 
-lookupWord används för att se om ett ord existerar i någon av de fördefinierade listorna `whitelist` eller `blacklist`. Om det inte existerar så läggs ordet till i en review lista. Ett options-objekt kan skickas med för att associera vissa egenskaper till ordet.
+lookupWord anv?nds f?r att se om ett ord existerar i n?gon av de f?rdefinierade listorna `whitelist` eller `blacklist`. Om det inte existerar s? l?ggs ordet till i en review lista. Ett options-objekt kan skickas med f?r att associera vissa egenskaper till ordet.
 
 *Inparametrar*
 
-|| *Namn* || *Typ*	|| *Förklaring* ||
-|| id           || Identification || Användaridentifikation ||
+|| *Namn* || *Typ*	|| *F?rklaring* ||
+|| id           || Identification || Anv?ndaridentifikation ||
 || requestId  || String	        || Unik anropsidentifierare (loggsyfte) ||
 || word  || String	        || Ordet att leta efter i listorna ||
 || options || Options	        || Alternativa parametrar att skicka med requesten ||
 
-*Förväntade options-värden*
- * url - Om ordet läggs till i taxonomin, sparas url:en som en egenskap för ordet.
+*F?rv?ntade options-v?rden*
+ * url - Om ordet l?ggs till i taxonomin, sparas url:en som en egenskap f?r ordet.
 
-*Returvärde*
-_ListType vilken är en enumerationstyp som kan innehålla värdena `whitelist`, `blacklist`, eller `none`. _
+*Returv?rde*
+_ListType vilken ?r en enumerationstyp som kan inneh?lla v?rdena `whitelist`, `blacklist`, eller `none`. _
 
 
 <br><br>
@@ -124,83 +126,83 @@ _ListType vilken är en enumerationstyp som kan innehålla värdena `whitelist`,
 <br><br>
 ## addVocabularyNode 
 
-Lägger till en ny vokabulärnod som undernod till en existerande nod. 
+L?gger till en ny vokabul?rnod som undernod till en existerande nod. 
 
 *Inparametrar*
-|| *Namn* || *Typ* || *Förklaring* ||
-|| id || Identification || Objekt som identifierar användare och profil ||
+|| *Namn* || *Typ* || *F?rklaring* ||
+|| id || Identification || Objekt som identifierar anv?ndare och profil ||
 || requestId || String || Unik anrops-identifierare ||
-|| node || Node || Ett nytt nod-objekt som innehåller en förälder relation ||
-|| options || Options || Om värdet synonymize är satt till true kommer lemmatiseringstjänsten anropas för att försöka berika den lagrade noden med synonymer. ||
+|| node || Node || Ett nytt nod-objekt som inneh?ller en f?r?lder relation ||
+|| options || Options || Om v?rdet synonymize ?r satt till true kommer lemmatiseringstj?nsten anropas f?r att f?rs?ka berika den lagrade noden med synonymer. ||
 
-*Returvärde*
+*Returv?rde*
 _ResponseObject statuskod och ev. felmeddelande_
 
 
 <br><br>
 ## moveVocabularyNode 
 
-Flyttar en vokabulärnod från en nod till en annan. 
+Flyttar en vokabul?rnod fr?n en nod till en annan. 
 
 *Inparametrar*
-|| *Namn* || *Typ* || *Förklaring* ||
-|| id || Identification || Objekt som identifierar användare och profil ||
+|| *Namn* || *Typ* || *F?rklaring* ||
+|| id || Identification || Objekt som identifierar anv?ndare och profil ||
 || requestId || String || Unik anrops-identifierare ||
-|| nodeId || String || Id för den nod som ska flyttas ||
-|| destParentNodeId || String || Id till den nod som ska bli ny föräldernod, prefixat av namnutrymmet (namespace) ||
-|| options || Options || Om värdet synonymize är satt till true kommer lemmatiseringstjänsten anropas för att försöka berika den lagrade noden med synonymer. ||
+|| nodeId || String || Id f?r den nod som ska flyttas ||
+|| destParentNodeId || String || Id till den nod som ska bli ny f?r?ldernod, prefixat av namnutrymmet (namespace) ||
+|| options || Options || Om v?rdet synonymize ?r satt till true kommer lemmatiseringstj?nsten anropas f?r att f?rs?ka berika den lagrade noden med synonymer. ||
 
-*Returvärde*
+*Returv?rde*
 _ResponseObject statuskod och ev. felmeddelande_
 
 
 <br><br>
 ## updateVocabularyNode 
 
-Uppdaterar innehållet i en vokabulärnod. 
+Uppdaterar inneh?llet i en vokabul?rnod. 
 
 *Inparametrar*
-|| *Namn* || *Typ* || *Förklaring* ||
-|| id || Identification || Objekt som identifierar användare och profil ||
+|| *Namn* || *Typ* || *F?rklaring* ||
+|| id || Identification || Objekt som identifierar anv?ndare och profil ||
 || requestId || String || Unik anrops-identifierare ||
-|| node || Node || Den uppdaterade noden (med oförändrat nodeId) ||
-|| options || Options || Om värdet synonymize är satt till true kommer lemmatiseringstjänsten anropas för att försöka berika den lagrade noden med synonymer. ||
+|| node || Node || Den uppdaterade noden (med of?r?ndrat nodeId) ||
+|| options || Options || Om v?rdet synonymize ?r satt till true kommer lemmatiseringstj?nsten anropas f?r att f?rs?ka berika den lagrade noden med synonymer. ||
 
-*Returvärde*
+*Returv?rde*
 _ResponseObject statuskod och ev. felmeddelande_
 
 
 <br><br>
 ## getNamespaceXML 
 
-Hämtar den fulla strukturen för en namnrymd och presenterar detta som XML. <br>
-Godkända namnrymder konfigureras i en properties-fil. Se [Bygginstruktioner] för vidare konfiguration. 
+H?mtar den fulla strukturen f?r en namnrymd och presenterar detta som XML. <br>
+Godk?nda namnrymder konfigureras i en properties-fil. Se  [ Bygginstruktioner ]  ( Bygginstruktioner )  f?r vidare konfiguration. 
 
 
 *Inparametrar*
 
-|| *Namn* || *Typ* || *Förklaring* ||
-|| id || Identification || Objekt som identifierar användare och profil ||
+|| *Namn* || *Typ* || *F?rklaring* ||
+|| id || Identification || Objekt som identifierar anv?ndare och profil ||
 || requestId || String || Unik anrops-identifierare ||
-|| namespace || String || Identifierare för vilken namnrymd sitemap:en ska genereras för ||
+|| namespace || String || Identifierare f?r vilken namnrymd sitemap:en ska genereras f?r ||
 
 
-*Returvärde*
-_XMLResponseObject innehållande svars-XML, statuskod och ev. felmeddelande _
+*Returv?rde*
+_XMLResponseObject inneh?llande svars-XML, statuskod och ev. felmeddelande _
 
 <br><br>
 ## getLastChange 
 
-Returnerar när något senast ändrades i apelon 
+Returnerar n?r n?got senast ?ndrades i apelon 
 
 
 *Inparametrar*
 
-|| *Namn* || *Typ* || *Förklaring* ||
-|| id || Identification || Objekt som identifierar användare och profil ||
+|| *Namn* || *Typ* || *F?rklaring* ||
+|| id || Identification || Objekt som identifierar anv?ndare och profil ||
 || requestId || String || Unik anrops-identifierare ||
-|| namespace || String || Anger vilken namnrymd som tidsändringen gäller ||
+|| namespace || String || Anger vilken namnrymd som tids?ndringen g?ller ||
 
 
-*Returvärde*
-_LastChangeResponseObject innehållande tid, statuskod och ev. felmeddelande _
+*Returv?rde*
+_LastChangeResponseObject inneh?llande tid, statuskod och ev. felmeddelande _
