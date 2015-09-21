@@ -2,15 +2,15 @@
 
 
 
-Tj?nsten ?r konstruerad f?r att fr?n ett ord ta fram dess grundform och alla dess b?jningar. 
+Tjänsten är konstruerad för att från ett ord ta fram dess grundform och alla dess böjningar. 
 
 # REST 
 
-Lemmatiseringstj?nsten bygger p? ett REST-interface och kan d?rf?r testas enkelt via t.ex. en webbl?sare: 
+Lemmatiseringstjänsten bygger på ett REST-interface och kan därför testas enkelt via t.ex. en webbläsare: 
 
 ![](http://{host}:{port}/{projektnamn}/lemmatisation/{)
 
-D?r {ord} ?r det ord som ska lemmatiseras. Ett exempelsvar kan se ut enligt f?ljande: 
+Där {ord} är det ord som ska lemmatiseras. Ett exempelsvar kan se ut enligt följande: 
 
 
     <lemmatisedResponse>
@@ -33,7 +33,7 @@ D?r {ord} ?r det ord som ska lemmatiseras. Ett exempelsvar kan se ut enligt f?lj
     
 
 
-Schemat f?r ovanst?ende XML-svar ser ut enligt f?ljande:
+Schemat för ovanstående XML-svar ser ut enligt följande:
 
     <?xml version#"1.0" encoding"UTF-8" standalone="yes"?>
     <xs:schema version#"1.0" xmlns:xs"http://www.w3.org/2001/XMLSchema">
@@ -67,4 +67,4 @@ Schemat f?r ovanst?ende XML-svar ser ut enligt f?ljande:
 
 # Klient 
 
-En klient-implementation finns tillg?nlig via VocabularyService projektet, d?r den anv?nds f?r att berika ord med synonymer n?r de l?ggs till eller flyttas i Apelon.
+En klient-implementation finns tillgänlig via VocabularyService projektet, där den används för att berika ord med synonymer när de läggs till eller flyttas i Apelon.
